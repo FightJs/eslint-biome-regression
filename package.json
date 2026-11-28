@@ -1,0 +1,26 @@
+{
+  "name": "eslint-biome-regression",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build --base=./",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/core.test.mjs",
+    "generate:baselines": "node runner.mjs baseline --preset default --out src/data/baseline-default.json && node runner.mjs baseline --preset aligned --out src/data/baseline-aligned.json && mkdir -p docs && cp src/data/baseline-default.json docs/baseline-default.json",
+    "verify": "node runner.mjs verify"
+  },
+  "dependencies": {
+    "@biomejs/biome": "2.5.15",
+    "eslint": "10.12.0"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3",
+    "vite": "7.3.8"
+  }
+}
