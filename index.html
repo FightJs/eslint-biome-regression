@@ -3,11 +3,34 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ESLint → Biome 语义回归资产 · 审阅工作台</title>
-    <link rel="stylesheet" href="/src/style.css" />
+    <title>ESLint → Biome 语义回归资产：四组 JS 规则对照审阅台</title>
+    <meta
+      name="description"
+      content="用固定版本 ESLint 10.12.0 与 Biome 2.5.15 的 16 个原生 JS 正反例审阅迁移语义变化，支持导入本地配置报告与导出离线复验工件。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@700&family=Onest:wght@400;500&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
-    <div id="app"></div>
+    <div id="app">
+      <noscript>
+        <main class="noscript-fallback">
+          <h1>ESLint → Biome 语义回归资产</h1>
+          <p>交互式矩阵筛选、诊断详情切换与离线工件导出需要启用 JavaScript。</p>
+          <p>
+            你仍可以直接查看仓库中的基线快照文件：
+            <a href="https://github.com/FightJs/eslint-biome-regression/blob/main/docs/baseline-default.json">docs/baseline-default.json</a>
+            或访问
+            <a href="https://github.com/FightJs/eslint-biome-regression">GitHub 仓库</a>。
+          </p>
+        </main>
+      </noscript>
+    </div>
     <script type="module" src="/src/app.ts"></script>
   </body>
 </html>

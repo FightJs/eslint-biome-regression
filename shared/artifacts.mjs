@@ -213,30 +213,49 @@ export function buildOfflineHtml(report) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escapeHtml(report.title)} - 离线审阅报告</title>
   <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; margin: 0; padding: 24px; background: #f6f7f9; color: #151b26; line-height: 1.5; }
+    :root {
+      --color-paper: oklch(96% 0.009 82);
+      --color-paper-2: oklch(92% 0.012 82);
+      --color-plate: oklch(99.5% 0.003 82);
+      --color-ink: oklch(16% 0.006 60);
+      --color-muted: oklch(43% 0.010 60);
+      --color-rule: oklch(81% 0.012 80);
+      --color-accent: oklch(53% 0.15 38);
+      --color-accent-ink: oklch(99.5% 0.003 82);
+      --color-report-bg: oklch(93% 0.032 28);
+      --color-report-fg: oklch(40% 0.14 28);
+      --color-pass-bg: oklch(93% 0.028 155);
+      --color-pass-fg: oklch(33% 0.10 155);
+      --color-error-bg: oklch(93% 0.038 18);
+      --color-error-fg: oklch(38% 0.15 18);
+      --color-unknown-bg: oklch(90% 0.010 80);
+      --color-unknown-fg: oklch(30% 0.008 60);
+    }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif; margin: 0; padding: 24px; background: var(--color-paper); color: var(--color-ink); line-height: 1.55; }
     .wrap { max-width: 1200px; margin: 0 auto; }
-    .card { background: #fff; border: 1px solid #d8dee8; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
-    h1 { font-size: 22px; margin: 0 0 8px; }
+    .card { background: var(--color-plate); border: 2px solid var(--color-ink); padding: 16px; margin-bottom: 24px; }
+    h1 { font-size: 24px; margin: 0 0 8px; }
     h2 { font-size: 16px; margin: 0; }
-    .meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13px; color: #475467; }
-    .badge { background: #eef2f6; border: 1px solid #d0d7e2; border-radius: 6px; padding: 3px 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 16px 0; }
-    .stat { background: #fff; border: 1px solid #d8dee8; border-radius: 8px; padding: 12px; }
-    .stat strong { display: block; font-size: 22px; }
+    .meta { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; color: var(--color-muted); }
+    .badge { background: var(--color-paper-2); border: 1px solid var(--color-rule); padding: 4px 8px; font-variant-numeric: tabular-nums; }
+    .summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 2px solid var(--color-ink); border-bottom: 2px solid var(--color-ink); margin: 16px 0 24px; }
+    .stat { padding: 12px 16px; border-right: 1px solid var(--color-rule); }
+    .stat:last-child { border-right: none; }
+    .stat strong { display: block; font-size: 24px; font-variant-numeric: tabular-nums; }
     table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
-    th, td { border: 1px solid #e4e8f0; padding: 8px 10px; text-align: left; vertical-align: top; }
-    th { background: #f8fafc; }
-    pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: #f8fafc; padding: 6px 8px; border-radius: 6px; }
-    pre.diag { margin-top: 6px; background: #fff; border: 1px solid #eef1f5; }
-    .muted { color: #5b6678; font-size: 12px; margin-top: 4px; }
-    .note { background: #f8fafc; border-left: 3px solid #64748b; padding: 8px 10px; font-size: 13px; }
-    .pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
-    .pill-behavior-diff { background: #fef3c7; color: #92400e; }
-    .pill-same-report, .pill-same-pass { background: #d1fae5; color: #065f46; }
-    .pill-report { background: #fee2e2; color: #991b1b; }
-    .pill-pass { background: #ecfdf5; color: #065f46; }
-    .pill-error { background: #ffe4e6; color: #9f1239; }
-    .pill-unverified { background: #e2e8f0; color: #334155; }
+    th, td { border-bottom: 1px solid var(--color-rule); padding: 8px 12px; text-align: left; vertical-align: top; }
+    th { border-bottom: 1px solid var(--color-ink); color: var(--color-muted); font-weight: 500; }
+    pre { margin: 0; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; background: var(--color-paper); padding: 8px; border: 1px solid var(--color-rule); }
+    pre.diag { margin-top: 8px; background: var(--color-plate); }
+    .muted { color: var(--color-muted); font-size: 12px; margin-top: 4px; }
+    .note { background: var(--color-paper); border: 1px solid var(--color-rule); padding: 8px 12px; font-size: 13px; }
+    .pill { display: inline-block; padding: 2px 8px; font-size: 12px; font-weight: 500; }
+    .pill-behavior-diff { background: var(--color-accent); color: var(--color-accent-ink); }
+    .pill-same-report, .pill-same-pass { background: var(--color-pass-bg); color: var(--color-pass-fg); }
+    .pill-report { background: var(--color-report-bg); color: var(--color-report-fg); }
+    .pill-pass { background: var(--color-pass-bg); color: var(--color-pass-fg); }
+    .pill-error { background: var(--color-error-bg); color: var(--color-error-fg); }
+    .pill-unverified { background: var(--color-unknown-bg); color: var(--color-unknown-fg); }
     .group-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
   </style>
 </head>

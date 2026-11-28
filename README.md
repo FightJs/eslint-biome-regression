@@ -37,7 +37,11 @@ npm run verify -- docs/baseline-default.json
 
 ## 快速开始
 
-如果只想查看 16 个用例的源码、配置与逐条诊断，直接访问 [GitHub Pages 在线审阅台](https://fightjs.github.io/eslint-biome-regression/) 即可；页面右上和工具栏支持在「默认迁移基线」与「配置对齐对照」之间切换。
+如果只想查看 16 个用例的源码、配置与逐条诊断，直接访问 [GitHub Pages 在线审阅台](https://fightjs.github.io/eslint-biome-regression/) 即可：
+
+- **基线与对齐切换**：在顶部工作栏可一键切换「默认迁移基线」与「配置对齐对照」，或直接在可对齐差异用例详情底部点击「切到配置对齐对照查看此用例」，保持同一用例原地对比。
+- **筛选、键盘导航与深链接**：支持按状态（全部 / 仅行为不同 / 仅行为一致）、规则组或代码关键词筛选；支持 `↑` / `↓` 方向键在可见用例间移动，并通过 URL 参数同步当前预设与选中用例。
+- **代码行命中高亮**：右侧检查器对最小 JS 片段做语法高亮，并在 ESLint 或 Biome 实际报告诊断的行末标注命中引擎。
 
 需要在本机重跑或检查自己项目的真实配置文件时，需要 **Node.js 22.12+**（本次使用 `v22.23.1` 验证）：
 
@@ -104,7 +108,8 @@ npm run preview
 - `npm test`：7 项测试全部通过（覆盖判定分类、相对路径安全校验、Schema 与 5 MB 限制校验、真实双引擎 `default`/`aligned` 基线对比、`verify` 篡改与版本不匹配拒绝、`custom` 运行器、离线 HTML XSS 转义与独立脚本可执行性）。
 - `npm run build`：Vite 构建成功，产出静态资源位于 `dist/`。
 - `npm run verify -- docs/baseline-default.json` 与 `src/data/baseline-aligned.json`：16 个用例均逐一复验通过。
-- Headless Chromium 实测：桌面端（`1440×900`）与移动端（`390×844`，`scrollWidth === 390` 无横向溢出）零控制台报错、零失败网络请求；预设切换、JSON 导入、三类工件下载及 `file://` 打开离线 HTML 均正常。
+- Headless Chromium 实测：桌面端（`1440×900`、`1280×800`）与移动端（`390×844`，`scrollWidth === 390` 无横向溢出）零控制台报错、零失败网络请求；预设切换、用例对齐原地跳转、关键词筛选与重置、方向键切换、URL 同步、本地 JSON 导入、三类工件下载及 `file://` 打开离线 HTML 均正常。
+- 设计规范检查：Impeccable `detect.mjs` 0 项警告；Hallmark `sloplint.mjs`（`--genre modern-minimal --scope app`）0 FAIL、0 REFLEX、0 WARN。
 
 ## 贡献与许可证
 
