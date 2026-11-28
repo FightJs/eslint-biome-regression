@@ -11,8 +11,12 @@
 - **发布与线上实测记录**：
   - 2026-11-28 已创建公开仓库并推送主分支（提交 `485b7e7` 完成 Terrazzo / Impeccable 界面改版与无头复审），GitHub Actions `Deploy GitHub Pages` 构建与部署成功。
   - 2026-11-28 Chromium 实测线上地址返回 HTTP 200、零控制台及网络错误、`390px` 窄屏无横向溢出：默认基线显示 `ESLint 10.12.0` / `Biome 2.5.15` 与 8 项行为差异，支持代码命中行高亮与原地跳转「配置对齐对照」（2 项差异），下载的回归 JSON 与 `docs/baseline-default.json` 摘要与规则数一致。
-- **独立审校通过的双平台草稿（2026-11-28）**：
-  - **CSDN 中文文章**：[docs/csdn-article.md](docs/csdn-article.md)，SHA-256 `0d7ec28e7d982a470db72095b792ea710b4dc0545601f2520af20a572c22a7f7`，独立审校 `98/100`（`30/24/19/15/10`，`PASS`）。待上传截图 `docs/workbench-desktop.png` 并选择 AI 辅助创作声明后发布。
-  - **X 英文推文**：[docs/x-post.txt](docs/x-post.txt)，SHA-256 `f897e0af05792a2d74803285400d4f88dea13ee0293c589e7376fe84bb0dc234`，加权长度 `260/280`，独立审校 `97/100`（`30/23/19/15/10`，`PASS`）。待附图 `docs/workbench-desktop.png`、填写英文 ALT 文本并勾选 Made with AI 披露后发布。
-- **外置浏览器发布状态**：
-  - 2026-11-28 尝试通过 `chrome-devtools` MCP 连接外置 Chrome（两次调用 `list_pages` 均在 60s 后报 `waiting for the browser connection to be established` 超时），尚未在 CSDN 或 X 上创建或发布内容。实际阅读、互动与 Star 增量未知。
+- **双平台草稿与发布记录（2026-11-28）**：
+  - **CSDN 中文文章（`qq_73599840` / `dear zxc`）**：
+    - 草稿：[docs/csdn-article.md](docs/csdn-article.md)，SHA-256 `0d7ec28e7d982a470db72095b792ea710b4dc0545601f2520af20a572c22a7f7`，独立审校 `98/100`（`30/24/19/15/10`，`PASS`）。
+    - 已通过外置 Chrome 发布：[CSDN 文章链接](https://blog.csdn.net/qq_73599840/article/details/171557165)。发布成功页显示「发布成功！正在审核中」，详情页公开可见（原创、全部可见、未勾选 GitCode 备份），已选择创作声明「部分内容由AI辅助生成」；正文 3 段代码块完整，实测配图已上传至 CSDN CDN（`https://i-blog.csdnimg.cn/direct/bc7088be8e334ea28fa3b393a34d9b89.png#pic_center`，`naturalWidth=1440`）。
+  - **X 英文推文（`@Dearzxcte`）**：
+    - 草稿：[docs/x-post.txt](docs/x-post.txt)，SHA-256 `f897e0af05792a2d74803285400d4f88dea13ee0293c589e7376fe84bb0dc234`，加权长度 `260/280`，独立审校 `97/100`（`30/23/19/15/10`，`PASS`）。
+    - 已通过外置 Chrome 发布：[X 主帖链接](https://x.com/Dearzxcte/status/2126705240674365947)。已附 `workbench-desktop.png`（`1200` 渲染宽度）并启用 `Made with AI` 披露（发布后页面未显示图片 `ALT` 徽章）；因编辑器切回时 `Demo:` 链接末尾合并了 `Code:` 换行，已在同贴下补发一条作者回复给出完整分离链接：[X 作者回复链接](https://x.com/Dearzxcte/status/2126705720544661639)。
+- **反馈与增长**：
+  - 刚完成双平台发布，实际阅读、互动与 Star 增量未知。
