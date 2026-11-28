@@ -1,0 +1,4 @@
+ESLint to Biome can flip rule behavior. Testing ESLint 10.12.0 vs Biome 2.5.15 across 4 JS rule pairs finds 8/16 diffs (x == null passes Biome; one-var flips), and 2/16 remain after config alignment.
+
+Demo: https://fightjs.github.io/eslint-biome-regression/
+Code: https://github.com/FightJs/eslint-biome-regression

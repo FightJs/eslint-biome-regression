@@ -11,7 +11,8 @@
 - **发布与线上实测记录**：
   - 2026-11-28 已创建公开仓库并推送主分支（提交 `485b7e7` 完成 Terrazzo / Impeccable 界面改版与无头复审），GitHub Actions `Deploy GitHub Pages` 构建与部署成功。
   - 2026-11-28 Chromium 实测线上地址返回 HTTP 200、零控制台及网络错误、`390px` 窄屏无横向溢出：默认基线显示 `ESLint 10.12.0` / `Biome 2.5.15` 与 8 项行为差异，支持代码命中行高亮与原地跳转「配置对齐对照」（2 项差异），下载的回归 JSON 与 `docs/baseline-default.json` 摘要与规则数一致。
-- **优先渠道计划（待授权，尚未发布）**：
-  - **CSDN**：三段式实操文章，展示「默认迁移 8/16 行为不同 → 配置对齐降至 2/16 → 导出独立脚本本地复验」的完整过程与边界说明。
-  - **X**：配 `docs/workbench-desktop.png` 截图，用一句话总结「规则名一致不代表行为一致，特别是 `one-var` 和 `eqeqeq` 的 `== null` 边界」，附可重跑仓库与 Pages 演示链接。
-- **当前状态**：公开仓库与 GitHub Pages 演示已上线并实测通过；CSDN 与 X 文章/帖子待授权后撰写与发布，实际阅读、互动与 Star 增量未知。
+- **独立审校通过的双平台草稿（2026-11-28）**：
+  - **CSDN 中文文章**：[docs/csdn-article.md](docs/csdn-article.md)，SHA-256 `0d7ec28e7d982a470db72095b792ea710b4dc0545601f2520af20a572c22a7f7`，独立审校 `98/100`（`30/24/19/15/10`，`PASS`）。待上传截图 `docs/workbench-desktop.png` 并选择 AI 辅助创作声明后发布。
+  - **X 英文推文**：[docs/x-post.txt](docs/x-post.txt)，SHA-256 `f897e0af05792a2d74803285400d4f88dea13ee0293c589e7376fe84bb0dc234`，加权长度 `260/280`，独立审校 `97/100`（`30/23/19/15/10`，`PASS`）。待附图 `docs/workbench-desktop.png`、填写英文 ALT 文本并勾选 Made with AI 披露后发布。
+- **外置浏览器发布状态**：
+  - 2026-11-28 尝试通过 `chrome-devtools` MCP 连接外置 Chrome（两次调用 `list_pages` 均在 60s 后报 `waiting for the browser connection to be established` 超时），尚未在 CSDN 或 X 上创建或发布内容。实际阅读、互动与 Star 增量未知。
